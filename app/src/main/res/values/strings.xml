@@ -1,0 +1,94 @@
+<resources>
+
+    <!-- App & Navigation -->
+    <string name="app_name">CICI</string>
+    <string name="app_alias">Smart House</string>
+    <string name="app_nav_tab_realtime">Ao Vivo</string>
+    <string name="app_nav_tab_energy">Energia</string>
+    <string name="app_nav_tab_climate">Clima</string>
+    <string name="app_nav_tab_water">Água</string>
+    <string name="app_nav_tab_solar">Solar</string>
+    <string name="app_nav_tab_sensors">Sensores</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+
+    <!-- Feature: Dashboard -->
+    <string name="chart_title_sensor_water">Medidor Nivel Caixa D\'água</string>
+    <string name="chart_title_sensor_energy">Consumo de energia</string>
+    <string name="chart_title_sensor_temperature">Media de temperatura</string>
+    <string name="chart_title_sensor_humidity">Media de umidade</string>
+    <string name="chart_unit_sensor_water">%</string>
+    <string name="chart_unit_sensor_energy">W</string>
+    <string name="chart_unit_sensor_temperature">ºC</string>
+    <string name="chart_unit_sensor_humidity">%</string>
+    <string name="offline_sensor_notification_channel_name">Sensores offline</string>
+    <string name="offline_sensor_notification_channel_description">Notificações quando sensores ficarem offline</string>
+    <string name="offline_sensor_notification_title">Sensor offline detectado</string>
+    <plurals name="offline_sensor_notification_content">
+        <item quantity="one">%1$s está offline</item>
+        <item quantity="other">%1$s estão offline</item>
+    </plurals>
+
+    <!-- Feature: Realtime -->
+    <string name="realtime_title">Sensores em tempo real</string>
+    <string name="realtime_empty_state_title">Sem sensores ativos</string>
+
+    <!-- Feature: Energy -->
+    <string name="energy_screen_title">Consumo de Energia Elétrica</string>
+    <string name="energy_screen_chart_total">Consumo Total [KW/h]</string>
+    <string name="energy_screen_chart_yearly">Consumo ao Longo do Ano [KW/h]</string>
+    <string name="energy_screen_chart_last_7_days">Últimos 7 dias [KW/h]</string>
+    <string name="energy_screen_chart_last_24_hours">Últimas 24 horas [KW/h]</string>
+
+    <!-- Feature: Water -->
+    <string name="water_screen_title">Consumo de Água</string>
+    <string name="water_screen_chart_total">Consumo Total [Litros]</string>
+    <string name="water_screen_chart_title">Consumo ao Longo do Ano [Litros]</string>
+    <string name="water_screen_chart_last_7_days">Últimos 7 dias [Litros]</string>
+
+    <!-- Feature: Climate -->
+    <string name="climate_screen_title">Clima</string>
+    <string name="climate_screen_selected_date">Data selecionada: %1$s</string>
+
+    <!-- Feature: Solar -->
+    <string name="solar_home_title">Energia Solar</string>
+    <string name="solar_home_chart_title">Geração ao Longo do Ano [KW/h]</string>
+    <string name="solar_home_update_button">Atualizar a geração solar</string>
+    <string name="solar_input_dialog_title">Potencia - %1$02d/%2$02d/%3$d</string>
+    <string name="solar_input_dialog_label">Potencia (W)</string>
+    <string name="solar_input_dialog_placeholder">Ex: 15</string>
+
+    <!-- Feature: ‘Update’ Solar -->
+    <string name="update_solar_title">Atualização de dados</string>
+    <string name="update_solar_description">Selecione o dia e informe a geração de energia solar</string>
+
+    <!-- Feature: Sensors -->
+    <string name="sensors_home_title">Sensores</string>
+    <string name="sensors_home_empty_title">Nenhum sensor cadastrado</string>
+    <string name="sensors_home_btn_add_sensor">Adicionar um novo sensor</string>
+    <string name="sensors_register_title">Criação de Sensor</string>
+    <string name="sensors_register_description">Para criar um sensor, preencha o nome e o tipo dele.</string>
+    <string name="sensor_details_screen_title">Detalhes do Sensor</string>
+    <string name="sensor_details_change_alias">Alterar nome do sensor</string>
+    <string name="sensor_details_delete_sensor_title">Remover Sensor</string>
+    <string name="sensor_details_delete_sensor_description">O sensor %s será removido.</string>
+    <string name="sensor_details_delete_sensor_btn_confirm">Remover</string>
+    <string name="sensor_details_alter_sensor_title">Alterar nome do sensor</string>
+    <string name="sensor_details_alter_sensor_details">Inserir nome</string>
+    <string name="sensor_details_alter_sensor_btn_confirm">Atualizar</string>
+    <string name="sensor_details_field_sensor">Sensor</string>
+    <string name="sensor_details_field_type">Tipo</string>
+    <string name="sensor_details_field_wifi">Wi-Fi</string>
+    <string name="sensor_details_field_ip">Endereço IP</string>
+    <string name="sensor_details_field_mac">Endereço MAC</string>
+    <string name="sensor_details_field_signal_quality">Qualidade do sinal</string>
+    <string name="sensors_edit_alias_label">Nome do sensor</string>
+    <string name="sensors_edit_alias_placeholder">Ex: Sensor da Sala</string>
+    <string name="sensor_type_climate_pt">Clima</string>
+    <string name="sensor_type_energy_pt">Energia</string>
+    <string name="sensor_type_solar_pt">Solar</string>
+    <string name="sensor_type_water_pt">Água</string>
+    <string name="sensor_type_other_pt">Genérico</string>
+</resources>

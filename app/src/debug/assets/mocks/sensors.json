@@ -1,0 +1,52 @@
+[
+  {
+    "sensor_id": "31f820c2-9729-11ec-882e-a463a116a9e2",
+    "created_at": "2022-10-22 17:33:01.129591",
+    "alias": "José Félix 153",
+    "type": "energy",
+    "enabled": true,
+    "ip": "192.168.1.100",
+    "mac": "8C:CE:4E:CB:C3:47",
+    "update_at": "2026-11-03T20:57:31.Z",
+    "wifi": "**********",
+    "wifi_quality": "Médio"
+  },
+  {
+    "sensor_id": "02da5788-26e6-455c-868c-a86caf667d82",
+    "created_at": "2022-10-14 00:00:00.000000",
+    "alias": "José Félix 153 [Solar]",
+    "type": "solar",
+    "enabled": true
+  },
+  {
+    "sensor_id": "f6a44280-35c9-4110-b5e3-99c16899838d",
+    "created_at": "2024-11-15 00:00:00.000000",
+    "alias": "Raquel Holanda 615",
+    "type": "energy",
+    "enabled": true,
+    "ip": "192.168.1.44",
+    "mac": "80:7D:3A:07:50:44",
+    "update_at": "2026-11-08T17:26:56.Z",
+    "wifi": "Dev Severino V2",
+    "wifi_quality": "Médio"
+  },
+  {
+    "sensor_id": "7c00c670-9546-4f12-ae25-10afdc810156",
+    "created_at": "2025-11-15 00:00:00.000000",
+    "alias": "Raquel Holanda 615 [Caixa D'água]",
+    "type": "water",
+    "enabled": true
+  },
+  {
+    "sensor_id": "c6d650b8-1a65-4558-afe2-e6584df77d37",
+    "created_at": "2026-06-26T12:00:44.Z",
+    "alias": "Raquel Holanda 615 [Monitor da Sala]",
+    "type": "climate",
+    "enabled": true,
+    "ip": "192.168.1.48",
+    "mac": "BC:FF:4D:82:54:50",
+    "update_at": "2026-11-11T00:08:29.Z",
+    "wifi": "Dev Severino V2",
+    "wifi_quality": "Forte"
+  }
+]
