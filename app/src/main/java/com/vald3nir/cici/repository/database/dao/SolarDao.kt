@@ -34,6 +34,9 @@ data class SolarYearlyResult(
 @Dao
 internal interface SolarDao {
 
+    @Query("SELECT NOT EXISTS(SELECT 1 FROM solar)")
+    suspend fun isEmpty(): Boolean
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(entities: List<SolarEntity>)
 

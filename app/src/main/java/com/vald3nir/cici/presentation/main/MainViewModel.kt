@@ -23,11 +23,11 @@ internal class MainViewModel @Inject constructor(
     fun updateDatabase() {
         runTaskUiState(
             action = {
-                solarUseCase.syncSolarData()
-                energyUseCase.syncEnergyData()
-                climateUseCase.syncClimateData()
-                waterUseCase.syncWaterData()
-                sensorsUseCase.syncSensorsData()
+                if (solarUseCase.tableIsEmpty()) solarUseCase.syncSolarData()
+                if (energyUseCase.tableIsEmpty()) energyUseCase.syncEnergyData()
+                if (climateUseCase.tableIsEmpty()) climateUseCase.syncClimateData()
+                if (waterUseCase.tableIsEmpty()) waterUseCase.syncWaterData()
+                if (sensorsUseCase.tableIsEmpty()) sensorsUseCase.syncSensorsData()
             }
         )
     }

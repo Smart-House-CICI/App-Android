@@ -17,6 +17,7 @@ internal class SensorsUseCase @Inject constructor(
     private val dataSource: ApiDataSource,
     private val analyticsHelper: AnalyticsHelper,
 ) {
+    suspend fun tableIsEmpty() = dao.isEmpty()
 
     fun getSensorsFlow(): Flow<List<SensorDTO>> = dao.getSensors().map { entities ->
         entities.map { it.toSensorDTO() }

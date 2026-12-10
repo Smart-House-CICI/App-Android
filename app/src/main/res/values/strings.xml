@@ -13,6 +13,7 @@
     <!-- Common -->
     <string name="action_cancel">Cancelar</string>
     <string name="action_save">Salvar</string>
+    <string name="action_reload">Recarregar dados</string>
 
     <!-- Feature: Dashboard -->
     <string name="chart_title_sensor_water">Medidor Nivel Caixa D\'água</string>

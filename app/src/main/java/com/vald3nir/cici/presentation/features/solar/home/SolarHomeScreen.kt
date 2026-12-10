@@ -14,9 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.vald3nir.cici.R
 import com.vald3nir.cici.domain.dtos.SensorDTO
+import com.vald3nir.cici.presentation.components.AppDataBarChart
 import com.vald3nir.cici.presentation.components.AppPreview
 import com.vald3nir.cici.presentation.components.ComparisonTable
-import com.vald3nir.cici.presentation.components.AppDataBarChart
 import com.vald3nir.cici.presentation.components.SensorSelector
 import com.vald3nir.toolkit.core.baseclasses.BaseUiState
 import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
@@ -43,6 +43,7 @@ internal fun SolarHomeScreen(viewModel: SolarHomeViewModel = hiltViewModel(), on
             onChangeSensor = viewModel::onSensorSelected,
             updateCurrentYear = viewModel::onYearSelected,
             onRedirectToInput = onRedirectToInput,
+            onUpdateData = viewModel::onUpdateData
         )
     }
 }
@@ -52,7 +53,8 @@ private fun ScreenContent(
     uiModel: SolarHomeUiModel,
     onRedirectToInput: () -> Unit = {},
     onChangeSensor: (SensorDTO) -> Unit = {},
-    updateCurrentYear: (year: Int) -> Unit = {}
+    updateCurrentYear: (year: Int) -> Unit = {},
+    onUpdateData: () -> Unit = {},
 ) {
     ToolkitColumn(modifier = Modifier.padding(vertical = ToolkitSpacingXs, horizontal = ToolkitSpacingMd)) {
         ToolkitImageTopBar(
@@ -89,6 +91,12 @@ private fun ScreenContent(
             onClick = onRedirectToInput,
             label = stringResource(R.string.solar_home_update_button),
             trailingIcon = ToolkitIconCatalog.Edit
+        )
+        ToolkitLinkButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = onUpdateData,
+            label = stringResource(id = R.string.action_reload),
+            trailingIcon = ToolkitIconCatalog.CloudSync
         )
     }
 }

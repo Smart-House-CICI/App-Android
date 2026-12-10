@@ -29,6 +29,9 @@ internal data class SensorEntity(
 @Dao
 internal interface SensorDao {
 
+    @Query("SELECT NOT EXISTS(SELECT 1 FROM sensors)")
+    suspend fun isEmpty(): Boolean
+
     @Update(onConflict = OnConflictStrategy.REPLACE)
     suspend fun update(entity: SensorEntity)
 

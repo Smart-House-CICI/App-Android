@@ -40,14 +40,12 @@ internal fun SensorsHomeScreen(
 
     when (uiState) {
         is BaseUiState.LoadingState -> ToolkitLoadingFullscreen()
-        is BaseUiState.EmptyState -> EmptyStateScreen(
-            onRedirectToRegister = onRedirectToRegister
-        )
-
+        is BaseUiState.EmptyState -> EmptyStateScreen(onRedirectToRegister = onRedirectToRegister)
         else -> ScreenContent(
             uiModel = uiModel,
             onRedirectToEdit = onRedirectToEdit,
-            onRedirectToRegister = onRedirectToRegister
+            onRedirectToRegister = onRedirectToRegister,
+            onUpdateData = viewModel::onUpdateData
         )
     }
 }
@@ -67,7 +65,8 @@ private fun Header() {
 private fun ScreenContent(
     uiModel: SensorsHomeUIModel,
     onRedirectToEdit: (sensorId: String) -> Unit = {},
-    onRedirectToRegister: () -> Unit = {}
+    onRedirectToRegister: () -> Unit = {},
+    onUpdateData: () -> Unit = {},
 ) {
     val context = LocalContext.current
     LazyColumn(
@@ -92,6 +91,12 @@ private fun ScreenContent(
                 onClick = onRedirectToRegister,
                 label = stringResource(id = R.string.sensors_home_btn_add_sensor),
                 trailingIcon = ToolkitIconCatalog.Add
+            )
+            ToolkitLinkButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onUpdateData,
+                label = stringResource(id = R.string.action_reload),
+                trailingIcon = ToolkitIconCatalog.CloudSync
             )
         }
     }

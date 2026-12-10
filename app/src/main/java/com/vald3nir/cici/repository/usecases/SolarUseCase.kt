@@ -20,6 +20,8 @@ internal class SolarUseCase @Inject constructor(
     private val analyticsHelper: AnalyticsHelper,
 ) {
 
+    suspend fun tableIsEmpty() = dao.isEmpty()
+
     suspend fun syncSolarData() {
         val entities: List<SolarEntity> = dataSource.downloadSolar().orEmpty()
             .filter { it.sensorId != null && it.date != null }

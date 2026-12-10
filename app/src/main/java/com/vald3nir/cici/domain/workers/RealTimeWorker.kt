@@ -1,4 +1,4 @@
-package com.vald3nir.cici.core.sync
+package com.vald3nir.cici.domain.workers
 
 import android.content.Context
 import androidx.hilt.work.HiltWorker

@@ -30,6 +30,9 @@ internal data class WaterYearlyResult(
 @Dao
 internal interface WaterDao {
 
+    @Query("SELECT NOT EXISTS(SELECT 1 FROM water)")
+    suspend fun isEmpty(): Boolean
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(entities: List<WaterEntity>): List<Long>
 

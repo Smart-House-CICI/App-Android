@@ -17,6 +17,8 @@ internal class WaterUseCase @Inject constructor(
     private val analyticsHelper: AnalyticsHelper,
 ) {
 
+    suspend fun tableIsEmpty() = dao.isEmpty()
+
     suspend fun syncWaterData() {
         val entities: List<WaterEntity> = dataSource.downloadWater().orEmpty()
             .filter { it.sensorId != null && it.date != null }

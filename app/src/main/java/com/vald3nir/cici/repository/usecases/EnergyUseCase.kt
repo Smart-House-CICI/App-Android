@@ -17,6 +17,8 @@ internal class EnergyUseCase @Inject constructor(
     private val analyticsHelper: AnalyticsHelper,
 ) {
 
+    suspend fun tableIsEmpty() = dao.isEmpty()
+
     suspend fun syncEnergyData() {
         val entities: List<EnergyEntity> = dataSource.downloadEnergy().orEmpty()
             .filter { it.sensorId != null && it.date != null }
@@ -31,19 +33,23 @@ internal class EnergyUseCase @Inject constructor(
         dao.clearAndInsertAll(entities)
     }
 
-    fun loadEnergyTotal(sensorId: String): Flow<List<EnergyDTO>> = dao.loadEnergyTotal(sensorId = sensorId).map { list ->
-        list.map { EnergyDTO(sensorId = sensorId, date = it.year, power = it.power) }
-    }
+    fun loadEnergyTotal(sensorId: String): Flow<List<EnergyDTO>> =
+        dao.loadEnergyTotal(sensorId = sensorId).map { list ->
+            list.map { EnergyDTO(sensorId = sensorId, date = it.year, power = it.power) }
+        }
 
-    fun loadEnergyYearly(sensorId: String, year: String): Flow<List<EnergyDTO>> = dao.loadEnergyYearly(sensorId = sensorId, year = year).map { list ->
-        list.map { EnergyDTO(sensorId = sensorId, date = it.month, power = it.power) }
-    }
+    fun loadEnergyYearly(sensorId: String, year: String): Flow<List<EnergyDTO>> =
+        dao.loadEnergyYearly(sensorId = sensorId, year = year).map { list ->
+            list.map { EnergyDTO(sensorId = sensorId, date = it.month, power = it.power) }
+        }
 
-    fun loadEnergyLast24Hours(sensorId: String): Flow<List<EnergyDTO>> = dao.loadEnergyLast24Hours(sensorId = sensorId).map { list ->
-        list.map { EnergyDTO(sensorId = sensorId, date = it.hour, power = it.power) }
-    }
+    fun loadEnergyLast24Hours(sensorId: String): Flow<List<EnergyDTO>> =
+        dao.loadEnergyLast24Hours(sensorId = sensorId).map { list ->
+            list.map { EnergyDTO(sensorId = sensorId, date = it.hour, power = it.power) }
+        }
 
-    fun loadEnergyLast7Days(sensorId: String): Flow<List<EnergyDTO>> = dao.loadEnergyLast7Days(sensorId = sensorId).map { list ->
-        list.map { EnergyDTO(sensorId = sensorId, date = it.day, power = it.power) }
-    }
+    fun loadEnergyLast7Days(sensorId: String): Flow<List<EnergyDTO>> =
+        dao.loadEnergyLast7Days(sensorId = sensorId).map { list ->
+            list.map { EnergyDTO(sensorId = sensorId, date = it.day, power = it.power) }
+        }
 }

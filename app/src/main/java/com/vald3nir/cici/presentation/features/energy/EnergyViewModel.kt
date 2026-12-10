@@ -123,7 +123,7 @@ internal class EnergyViewModel @Inject constructor(
             comparisonTable = comparisonTable,
         )
     }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,
@@ -132,4 +132,10 @@ internal class EnergyViewModel @Inject constructor(
         )
 
     private fun List<EnergyDTO>.toMonthlyMap(): Map<String, Double> = groupBy { MONTHS_MAP[it.date].orEmpty() }.mapValues { (_, items) -> items.sumOf { it.power } }
+
+    fun onUpdateData() {
+        runTaskUiState {
+            energyUseCase.syncEnergyData()
+        }
+    }
 }

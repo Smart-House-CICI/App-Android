@@ -44,6 +44,9 @@ data class EnergyDailyResult(
 @Dao
 internal interface EnergyDao {
 
+    @Query("SELECT NOT EXISTS(SELECT 1 FROM energy)")
+    suspend fun isEmpty(): Boolean
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(entities: List<EnergyEntity>)
 

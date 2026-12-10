@@ -14,15 +14,17 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.vald3nir.cici.R
 import com.vald3nir.cici.domain.dtos.SensorDTO
-import com.vald3nir.cici.presentation.components.AppPreview
-import com.vald3nir.cici.presentation.components.ComparisonTable
 import com.vald3nir.cici.presentation.components.AppDataBarChart
 import com.vald3nir.cici.presentation.components.AppDataLineChart
+import com.vald3nir.cici.presentation.components.AppPreview
+import com.vald3nir.cici.presentation.components.ComparisonTable
 import com.vald3nir.cici.presentation.components.SensorSelector
 import com.vald3nir.toolkit.core.baseclasses.BaseUiState
 import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
 import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingXs
+import com.vald3nir.toolkit.designsystem.components.buttons.ToolkitLinkButton
 import com.vald3nir.toolkit.designsystem.components.calendar.ToolkitSelectorYear
+import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIconCatalog
 import com.vald3nir.toolkit.designsystem.components.texts.ToolkitText
 import com.vald3nir.toolkit.designsystem.components.texts.ToolkitTextStyle
 import com.vald3nir.toolkit.designsystem.components.topbars.ToolkitImageTopBar
@@ -40,7 +42,8 @@ internal fun EnergyScreen(viewModel: EnergyViewModel = hiltViewModel()) {
         ScreenContent(
             uiModel = uiModel,
             onChangeSensor = viewModel::onSensorSelected,
-            updateCurrentYear = viewModel::onYearSelected
+            updateCurrentYear = viewModel::onYearSelected,
+            onUpdateData = viewModel::onUpdateData
         )
     }
 }
@@ -49,7 +52,8 @@ internal fun EnergyScreen(viewModel: EnergyViewModel = hiltViewModel()) {
 private fun ScreenContent(
     uiModel: EnergyUiModel,
     onChangeSensor: (SensorDTO) -> Unit = {},
-    updateCurrentYear: (year: Int) -> Unit = {}
+    updateCurrentYear: (year: Int) -> Unit = {},
+    onUpdateData: () -> Unit = {},
 ) {
     ToolkitColumn(modifier = Modifier.padding(vertical = ToolkitSpacingXs, horizontal = ToolkitSpacingMd)) {
         ToolkitImageTopBar(
@@ -109,6 +113,12 @@ private fun ScreenContent(
             onYearChange = updateCurrentYear
         )
         ComparisonTable(uiModel = uiModel.comparisonTable)
+        ToolkitLinkButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = onUpdateData,
+            label = stringResource(id = R.string.action_reload),
+            trailingIcon = ToolkitIconCatalog.CloudSync
+        )
     }
 }
 

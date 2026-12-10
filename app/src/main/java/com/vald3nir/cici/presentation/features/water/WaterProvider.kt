@@ -2,9 +2,9 @@ package com.vald3nir.cici.presentation.features.water
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.vald3nir.cici.domain.dtos.SensorDTO
+import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 import com.vald3nir.cici.presentation.components.ComparisonItemTableUiModel
 import com.vald3nir.cici.presentation.components.ComparisonTableUiModel
-import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 
 internal class WaterProvider : PreviewParameterProvider<WaterUiModel> {
     override val values: Sequence<WaterUiModel> = sequenceOf(generateFakeData())

@@ -4,10 +4,10 @@ import com.vald3nir.cici.domain.dtos.SelectDateDTO
 import com.vald3nir.cici.domain.dtos.SolarDTO
 import com.vald3nir.cici.repository.api.ApiDataSource
 import com.vald3nir.cici.repository.api.SolarApiModel
-import com.vald3nir.cici.repository.database.dao.SolarYearlyResult
-import com.vald3nir.cici.repository.database.dao.SolarTotalResult
 import com.vald3nir.cici.repository.database.dao.SolarDao
 import com.vald3nir.cici.repository.database.dao.SolarEntity
+import com.vald3nir.cici.repository.database.dao.SolarTotalResult
+import com.vald3nir.cici.repository.database.dao.SolarYearlyResult
 import com.vald3nir.toolkit.core.services.analytics.AnalyticsHelper
 import io.mockk.coEvery
 import io.mockk.coVerify

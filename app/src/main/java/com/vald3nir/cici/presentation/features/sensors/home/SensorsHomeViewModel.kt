@@ -18,13 +18,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 internal class SensorsHomeViewModel @Inject constructor(
-    sensorsUseCase: SensorsUseCase,
+    private val sensorsUseCase: SensorsUseCase,
     parameters: BaseViewModelParameters,
 ) : BaseViewModel(parameters) {
 
     val uiModel: StateFlow<SensorsHomeUIModel> = sensorsUseCase.getSensorsFlow()
         .map { it.toSensorsHomeUIModel() }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { data ->
             if (data.items.isEmpty()) {
                 notifyState(BaseUiState.EmptyState)
@@ -46,4 +46,10 @@ internal class SensorsHomeViewModel @Inject constructor(
             )
         }
     )
+
+    fun onUpdateData() {
+        runTaskUiState {
+            sensorsUseCase.syncSensorsData()
+        }
+    }
 }

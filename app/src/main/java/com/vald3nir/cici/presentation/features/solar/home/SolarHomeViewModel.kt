@@ -76,13 +76,19 @@ internal class SolarHomeViewModel @Inject constructor(
                 )
             }
         }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = SolarHomeUiModel(),
         )
+
+    fun onUpdateData() {
+        runTaskUiState {
+            solarUseCase.syncSolarData()
+        }
+    }
 
     private fun List<SolarDTO>.toConsumptionBarChartUiModel() = this.map { AppDataBarChartUiModel(date = it.date, value = it.power) }
     private fun List<SolarDTO>.toMonthlyMap(): Map<String, Double> = groupBy { MONTHS_MAP[it.date].orEmpty() }.mapValues { (_, items) -> items.sumOf { it.power } }

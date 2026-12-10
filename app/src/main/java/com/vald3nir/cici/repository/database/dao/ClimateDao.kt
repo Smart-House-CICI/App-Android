@@ -27,6 +27,9 @@ internal data class ClimateHourly(
 @Dao
 internal interface ClimateDao {
 
+    @Query("SELECT NOT EXISTS(SELECT 1 FROM climate)")
+    suspend fun isEmpty(): Boolean
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(entities: List<ClimateEntity>)
 

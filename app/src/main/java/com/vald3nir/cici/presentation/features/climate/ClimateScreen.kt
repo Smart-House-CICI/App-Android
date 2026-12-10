@@ -25,6 +25,7 @@ import com.vald3nir.toolkit.core.baseclasses.BaseUiState
 import com.vald3nir.toolkit.core.utils.extensions.isoToShortDate
 import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
 import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingXs
+import com.vald3nir.toolkit.designsystem.components.buttons.ToolkitLinkButton
 import com.vald3nir.toolkit.designsystem.components.charts.ToolkitMultilineChart
 import com.vald3nir.toolkit.designsystem.components.charts.ToolkitMultilineSeriesDTO
 import com.vald3nir.toolkit.designsystem.components.dialogs.toolkitDatePickerDialog
@@ -43,12 +44,20 @@ internal fun ClimateScreen(viewModel: ClimateViewModel = hiltViewModel()) {
     if (uiState is BaseUiState.LoadingState) {
         ToolkitLoadingFullscreen()
     } else {
-        ScreenContent(uiModel = uiModel, onSelectedDate = viewModel::onSelectedDate)
+        ScreenContent(
+            uiModel = uiModel,
+            onSelectedDate = viewModel::onSelectedDate,
+            onUpdateData = viewModel::onUpdateData
+        )
     }
 }
 
 @Composable
-private fun ScreenContent(uiModel: ClimateUiModel, onSelectedDate: (String) -> Unit = {}) {
+private fun ScreenContent(
+    uiModel: ClimateUiModel,
+    onSelectedDate: (String) -> Unit = {},
+    onUpdateData: () -> Unit = {},
+) {
     val context = LocalContext.current
     val datePickerDialog = toolkitDatePickerDialog(context = context, onSelect = onSelectedDate)
     LazyColumn(modifier = Modifier.padding(vertical = ToolkitSpacingXs, horizontal = ToolkitSpacingMd)) {
@@ -88,6 +97,14 @@ private fun ScreenContent(uiModel: ClimateUiModel, onSelectedDate: (String) -> U
                         items = item.humidityChartData
                     )
                 )
+            )
+        }
+        item {
+            ToolkitLinkButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onUpdateData,
+                label = stringResource(id = R.string.action_reload),
+                trailingIcon = ToolkitIconCatalog.CloudSync
             )
         }
     }

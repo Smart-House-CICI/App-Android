@@ -2,9 +2,9 @@ package com.vald3nir.cici.presentation.features.energy
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.vald3nir.cici.domain.dtos.SensorDTO
+import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 import com.vald3nir.cici.presentation.components.ComparisonItemTableUiModel
 import com.vald3nir.cici.presentation.components.ComparisonTableUiModel
-import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 
 internal class EnergyProvider : PreviewParameterProvider<EnergyUiModel> {
     override val values: Sequence<EnergyUiModel> = sequenceOf(generateFakeData())

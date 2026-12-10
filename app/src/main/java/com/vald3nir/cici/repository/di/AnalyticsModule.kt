@@ -1,4 +1,4 @@
-package com.vald3nir.cici.core.analytics
+package com.vald3nir.cici.repository.di
 
 import android.util.Log
 import com.vald3nir.cici.BuildConfig

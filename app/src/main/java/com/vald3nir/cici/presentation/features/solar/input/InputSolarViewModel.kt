@@ -47,7 +47,7 @@ internal class InputSolarViewModel @Inject constructor(
             InputSolarUiModel(items = items)
         }
     }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { data ->
             notifyState(BaseUiState.ShowState(data))
         }

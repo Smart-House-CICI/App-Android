@@ -1,9 +1,9 @@
 package com.vald3nir.cici.presentation.features.solar.home
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 import com.vald3nir.cici.presentation.components.ComparisonItemTableUiModel
 import com.vald3nir.cici.presentation.components.ComparisonTableUiModel
-import com.vald3nir.cici.presentation.components.AppDataBarChartUiModel
 
 internal class SolarHomeProvider : PreviewParameterProvider<SolarHomeUiModel> {
     override val values: Sequence<SolarHomeUiModel> = sequenceOf(generateFakeData())

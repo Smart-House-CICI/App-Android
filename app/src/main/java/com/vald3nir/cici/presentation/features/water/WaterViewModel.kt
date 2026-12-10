@@ -57,7 +57,12 @@ internal class WaterViewModel @Inject constructor(
     }
         .distinctUntilChanged()
         .flatMapLatest { (sensors, sensor, year) ->
-            val sensorId = sensor?.sensorId ?: return@flatMapLatest flowOf(WaterUiModel(sensors = sensors, selectedYear = year))
+            val sensorId = sensor?.sensorId ?: return@flatMapLatest flowOf(
+                WaterUiModel(
+                    sensors = sensors,
+                    selectedYear = year
+                )
+            )
             combine(
                 waterUseCase.loadWaterTotal(sensorId = sensorId),
                 waterUseCase.loadWaterYearly(sensorId = sensorId, year = (year - 1).toString()),
@@ -69,8 +74,19 @@ internal class WaterViewModel @Inject constructor(
                     sensors = sensors,
                     selectedSensor = sensor,
                     selectedYear = year,
-                    totalChartData = total.map { AppDataBarChartUiModel(date = it.date, value = it.consumption) },
-                    last7DaysChartData = last7Days.map { AppDataBarChartUiModel(date = it.date.substring(startIndex = 8), value = it.consumption) },
+                    totalChartData = total.map {
+                        AppDataBarChartUiModel(
+                            date = it.date,
+                            value = it.consumption
+                        )
+                    },
+                    last7DaysChartData = last7Days.map {
+                        AppDataBarChartUiModel(
+                            date = it.date.substring(
+                                startIndex = 8
+                            ), value = it.consumption
+                        )
+                    },
                     comparisonTable = buildComparisonTableUiModel(
                         year,
                         lastYear.toMonthlyMap(),
@@ -80,7 +96,7 @@ internal class WaterViewModel @Inject constructor(
                 )
             }
         }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,
@@ -89,4 +105,10 @@ internal class WaterViewModel @Inject constructor(
         )
 
     private fun List<WaterDTO>.toMonthlyMap(): Map<String, Double> = groupBy { MONTHS_MAP[it.date].orEmpty() }.mapValues { (_, items) -> items.sumOf { it.consumption } }
+
+    fun onUpdateData() {
+        runTaskUiState {
+            waterUseCase.syncWaterData()
+        }
+    }
 }

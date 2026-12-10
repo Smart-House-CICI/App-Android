@@ -17,6 +17,8 @@ internal class ClimateUseCase @Inject constructor(
     private val analyticsHelper: AnalyticsHelper,
 ) {
 
+    suspend fun tableIsEmpty() = dao.isEmpty()
+
     suspend fun syncClimateData() {
         val entities: List<ClimateEntity> = dataSource.downloadClimate().orEmpty()
             .filter { it.sensorId != null && it.date != null }
@@ -32,14 +34,15 @@ internal class ClimateUseCase @Inject constructor(
         dao.clearAndInsertAll(entities)
     }
 
-    fun loadEnergyLast24Hours(date: String): Flow<List<ClimateDTO>> = dao.loadClimateLast24Hours(date = date).map { list ->
-        list.map {
-            ClimateDTO(
-                date = it.date,
-                humidity = it.humidity,
-                sensorId = it.sensorId,
-                temperature = it.temperature,
-            )
+    fun loadEnergyLast24Hours(date: String): Flow<List<ClimateDTO>> =
+        dao.loadClimateLast24Hours(date = date).map { list ->
+            list.map {
+                ClimateDTO(
+                    date = it.date,
+                    humidity = it.humidity,
+                    sensorId = it.sensorId,
+                    temperature = it.temperature,
+                )
+            }
         }
-    }
 }
