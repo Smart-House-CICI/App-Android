@@ -76,7 +76,7 @@ internal class SolarHomeViewModel @Inject constructor(
                 )
             }
         }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,

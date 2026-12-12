@@ -24,7 +24,7 @@ internal class SensorsHomeViewModel @Inject constructor(
 
     val uiModel: StateFlow<SensorsHomeUIModel> = sensorsUseCase.getSensorsFlow()
         .map { it.toSensorsHomeUIModel() }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { data ->
             if (data.items.isEmpty()) {
                 notifyState(BaseUiState.EmptyState)

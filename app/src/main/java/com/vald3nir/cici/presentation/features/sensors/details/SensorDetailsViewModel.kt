@@ -37,7 +37,7 @@ internal class SensorDetailsViewModel @Inject constructor(
 
     val uiModel: StateFlow<SensorDetailsUiModel> = sensorFlow
         .map { SensorDetailsUiModel(it ?: SensorDTO()) }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,

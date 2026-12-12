@@ -33,7 +33,7 @@ internal class RealTimeViewModel @Inject constructor(
                 item.copy(isVisible = visibility[item.sensorAlias] ?: item.isVisible)
             }
         )
-    }.onStart { notifyState(BaseUiState.LoadingState()) }.onEach { data ->
+    }.onStart { notifyState(BaseUiState.LoadingState) }.onEach { data ->
         if (data.items.isEmpty()) {
             notifyState(BaseUiState.EmptyState)
         } else {

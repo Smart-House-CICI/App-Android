@@ -123,7 +123,7 @@ internal class EnergyViewModel @Inject constructor(
             comparisonTable = comparisonTable,
         )
     }
-        .onStart { notifyState(BaseUiState.LoadingState()) }
+        .onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,

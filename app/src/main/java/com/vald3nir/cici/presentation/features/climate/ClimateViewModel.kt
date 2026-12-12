@@ -48,7 +48,7 @@ internal class ClimateViewModel @Inject constructor(
         ) { sensors, data ->
             buildClimateUiModel(selectedDate = date, sensors = sensors, data = data)
         }
-    }.onStart { notifyState(BaseUiState.LoadingState()) }
+    }.onStart { notifyState(BaseUiState.LoadingState) }
         .onEach { notifyState(BaseUiState.ShowState(it)) }
         .stateIn(
             scope = viewModelScope,
