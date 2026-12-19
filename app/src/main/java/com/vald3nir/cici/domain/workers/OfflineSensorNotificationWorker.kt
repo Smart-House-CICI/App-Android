@@ -1,4 +1,4 @@
-package com.vald3nir.cici.core.sync
+package com.vald3nir.cici.domain.workers
 
 import android.app.NotificationManager
 import android.content.Context

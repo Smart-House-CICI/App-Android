@@ -1,4 +1,3 @@
-import com.google.firebase.appdistribution.gradle.AppDistributionExtension
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import com.toolkit.plugs.AppEnvironmentParameters
 import com.toolkit.plugs.setupSigningConfigs
@@ -16,9 +15,6 @@ plugins {
     alias(libs.plugins.google.firebase.appdistribution)
 }
 
-val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-smart-house/param.env")
-
-
 android {
     namespace = "com.vald3nir.cici"
     defaultConfig {
@@ -29,16 +25,11 @@ android {
         buildConfigField("boolean", "ENABLE_API_MOCK", false.toString())
         buildConfigField("String", "BASE_API", "\"http://192.168.1.29:17020/api/\"")
     }
+    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-smart-house/param.env")
     setupSigningConfigs(parameters = parameters)
     buildTypes.configureEach {
         extensions.configure<CrashlyticsExtension> {
             mappingFileUploadEnabled = false
-        }
-        if (name == "release") {
-            configure<AppDistributionExtension> {
-                serviceCredentialsFile = parameters.firebaseServiceCredentialsFilePath
-                groups = "grupo-de-teste"
-            }
         }
     }
 }
@@ -51,15 +42,4 @@ dependencies {
 baselineProfile {
     automaticGenerationDuringBuild = false
     dexLayoutOptimization = true
-}
-
-tasks.withType<Test> {
-    useJUnitPlatform()
-}
-
-tasks.register("buildProdVersion") {
-    dependsOn("appDistributionUploadProdRelease")
-    doLast {
-        println("✓ Build prod release .aab gerado e enviado para Firebase App Distribution com sucesso!")
-    }
 }

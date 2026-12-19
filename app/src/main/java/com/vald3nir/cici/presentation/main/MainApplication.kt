@@ -3,8 +3,8 @@ package com.vald3nir.cici.presentation.main
 import android.content.Context
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import com.vald3nir.cici.core.sync.OfflineSensorNotificationWorker
-import com.vald3nir.cici.core.sync.RealTimeWorker
+import com.vald3nir.cici.domain.workers.OfflineSensorNotificationWorker
+import com.vald3nir.cici.domain.workers.RealTimeWorker
 import com.vald3nir.toolkit.core.baseclasses.BaseApplication
 import com.vald3nir.toolkit.core.services.threads.ProfileVerifierLogger
 import dagger.hilt.android.HiltAndroidApp
